@@ -1,0 +1,891 @@
+/* RASB site additions to the board styles (hand-written; rasb-design.css is generated).
+   Phone / tablet behaviour of the header, footer and homepage, menu dropdown, sticky phone bar. */
+.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+.rasb-logo-text{font-size:28px;color:var(--blue);white-space:nowrap}
+.foot .rasb-logo-text{color:#fff}
+
+/* Header: About ▾ dropdown (old menu: About us, For Freelancers, For Scooter Interns) */
+.nav__dd{position:relative;display:inline-flex}
+.nav__sub{display:none;position:absolute;top:100%;left:-12px;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px rgba(20,30,40,.14);padding:8px;z-index:50;flex-direction:column}
+.nav__sub a{display:block;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.nav__sub a:hover{background:var(--blue-wash)}
+.nav__dd:hover .nav__sub,.nav__dd:focus-within .nav__sub{display:flex}
+
+/* Menu button: the phone board's dark square button, under 1180px (rasb.css hides .nav there) */
+.menu-btn{display:none;width:44px;height:44px;border-radius:10px;border:0;background:var(--dark-2);align-items:center;justify-content:center;cursor:pointer;flex:none}
+@media (max-width:1180px){
+  .menu-btn{display:flex;margin-left:auto}
+  .header__in{flex-wrap:wrap}
+  .nav.is-open{display:flex!important;flex-direction:column;align-items:stretch;width:100%;gap:0;padding:8px 0 4px;order:9}
+  .nav.is-open a{padding:12px 4px;border-top:1px solid var(--line)}
+  .nav.is-open .nav__dd{flex-direction:column}
+  .nav.is-open .nav__sub{display:flex;position:static;box-shadow:none;border:0;padding:0 0 0 14px}
+  .header .btn-wa{display:none}
+}
+
+/* Phone (the phone board, 390px): the desktop board's inline grids become one column */
+@media (max-width:899px){
+  .wrap{padding-left:16px!important;padding-right:16px!important}
+  [style*="grid-template-columns"]{grid-template-columns:1fr!important}
+  .grid4,.wy__row{grid-template-columns:1fr 1fr!important}
+  .top .top__in{flex-direction:column;gap:6px;align-items:flex-start}
+  .top .top__group:first-child{display:none}
+  .hero .h{font-size:44px!important}
+  .hero__sub{font-size:17px!important}
+  .booking{flex-direction:column;align-items:stretch;padding:20px!important}
+  .booking .field,.booking .btn-wa{flex:1 1 auto!important;width:100%}
+  .sec,section[style*="padding:88px"]{padding-top:48px!important;padding-bottom:48px!important}
+  .sec-h,h2.h{font-size:36px!important}
+  .foot [style*="grid-template-columns"]{gap:24px!important}
+  body{padding-bottom:70px}
+}
+
+/* Sticky phone bar (phone board): Book on WhatsApp + Call */
+.bar{display:none}
+@media (max-width:899px){
+  .bar{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:10px 12px;grid-template-columns:2fr 1fr;gap:8px;box-shadow:0 -8px 20px rgba(0,0,0,.08)}
+  .bar .btn{min-height:48px}
+  body>.bar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;margin:0!important;z-index:9990!important}
+}
+
+/* Skip link: hidden until a keyboard user tabs to it (accessibility), like MCRB. */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px;font-weight:700}
+.skip-link:focus{top:12px}
+
+/* TranslatePress floating language box: not in the design (EN | TH is in the top bar). */
+#trp-floater-ls{display:none!important}
+
+/* Board pages: contact form notice and honeypot (main.css is not loaded there). */
+.board-notice{margin:0;padding:12px 14px;border-radius:10px;font-weight:600}
+.board-notice--ok{background:#E7F8EE;color:#0F5132}
+.board-notice--error{background:#FDECEC;color:#842029}
+.field--hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* For Freelancers: the old form in the board style. */
+.jobs-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:start}
+.jobs-form{display:flex;flex-direction:column;gap:16px}
+.jobs-form__grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.jobs-form .field label{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
+.jobs-form .field input[type=file]{padding:12px;min-height:auto;background:var(--blue-wash)}
+.jobs-form__check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;cursor:pointer}
+.jobs-form__check input{width:20px;height:20px;margin-top:1px;accent-color:var(--blue)}
+.jobs-form__note{margin:-6px 0 0;font-size:13px}
+.jobs-form .req{color:#C62828}
+@media (max-width:900px){.jobs-wrap,.jobs-form__grid{grid-template-columns:1fr}}
+.jobs-form>.field,.jobs-form__grid>.field{flex:none}
+
+/* Bike pages (/product/…, board 05). */
+.bike-top{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
+.bike-stage{height:380px;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 90% at 50% 100%,#DCEBF8 0%,#EEF5FB 55%,#F7FAFD 100%)}
+.bike-stage img{max-width:84%;max-height:84%;object-fit:contain}
+.bike-stage::before{display:none}
+.bike-stage::after{display:none}
+.bike-stage--off img{filter:grayscale(1);opacity:.75}
+.bike-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.bike-thumbs .fx__it{cursor:pointer}
+.bike-thumbs .fx__it.on{border-color:var(--blue)}
+.bike-dates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bike-info{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
+.bike-text{font-size:17px;line-height:1.75}
+.bike-text p{margin:0 0 12px}
+.bike-table{width:100%;border-collapse:collapse;font-size:15px}
+.bike-table td{padding:10px 0;border-bottom:1px solid var(--line)}
+.bike-table td+td{text-align:right}
+.bike-table tr:last-child td{border-bottom:0}
+.bike-similar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.bike-similar .bk__stage{display:flex}
+
+/* Blog list (board 09): one wide card for the newest post, then even cards, 3 per row. */
+.blog-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.blog-card{text-decoration:none;color:inherit;height:100%}
+.blog-card[hidden]{display:none}
+.blog-card__img{aspect-ratio:16/10;width:100%;background:var(--blue-wash) center/cover no-repeat;flex:none;border-bottom:1px solid var(--line)}
+.blog-card__body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.blog-card__pill{position:static;align-self:flex-start;background:var(--blue-soft);color:var(--blue-hover)}
+.blog-card__title{font-size:22px;line-height:1.1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.blog-card__text{margin:0;font-size:15px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.blog-card__more{margin-top:auto;padding-top:4px}
+.blog-card--big{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr}
+.blog-card--big .blog-card__img{aspect-ratio:auto;min-height:340px;height:100%;border-bottom:0;border-right:1px solid var(--line)}
+.blog-card--big .blog-card__body{padding:36px 40px;justify-content:center;gap:14px}
+.blog-card--big .blog-card__title{font-size:40px;-webkit-line-clamp:2}
+.blog-card--big .blog-card__text{font-size:17px;-webkit-line-clamp:4}
+.blog-card--big .blog-card__more{margin-top:8px}
+@media (max-width:1100px){.blog-grid,.bike-similar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.blog-card--big{grid-template-columns:1fr}.blog-card--big .blog-card__img{min-height:0;aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}.blog-card--big .blog-card__body{padding:22px}.blog-card--big .blog-card__title{font-size:30px}}
+@media (max-width:900px){.bike-top,.bike-info{grid-template-columns:1fr}.bike-stage{height:300px;padding:48px 20px 32px}}
+@media (max-width:600px){.blog-grid,.bike-similar{grid-template-columns:1fr}}
+
+/* Bike photos have a white background (old JPGs): blend it into the light-blue stage,
+   so no white box shows (Our Scooters cards + hero, bike page, similar bikes). */
+.sc__media,.ph__bike{background:radial-gradient(120% 90% at 50% 100%,#DCEBF8 0%,#EEF5FB 55%,#F7FAFD 100%)}
+.sc__media img,.ph__bike img,.bk__stage img,.fx__stage img,.bike-thumbs img{mix-blend-mode:multiply}
+.bike-thumbs .fx__thumb{background:var(--blue-wash)}
+/* Wide blog card: show the whole photo (the newest post's photo is a logo collage: never cut it). */
+.blog-card--big .blog-card__img{background-color:#fff;background-size:contain;background-origin:content-box;padding:24px}
+
+/* Homepage "Pick your scooter" cards: the same photo box as Our Scooters
+   (soft light-blue stage, white photo background blended away, bike centred with a shadow). */
+.bike-photo{background:radial-gradient(120% 90% at 50% 100%,#DCEBF8 0%,#EEF5FB 55%,#F7FAFD 100%)}
+.bike-photo img{position:relative;z-index:1;max-width:84%;max-height:84%;mix-blend-mode:multiply}
+.bike-photo .pill{z-index:2}
+
+/* No shadow shape under the bikes (developer, 8 Dec 2026): Our Scooters cards + hero, bike page, homepage, similar bikes. */
+.sc__floor{display:none}
+.fx__stage::after,.bk__stage::after,.bk__stage::before{display:none}
+
+/* Our Scooters "Browse by class": the same photo box as the bike cards (no white box). */
+.cc__media{background:radial-gradient(120% 90% at 50% 100%,#DCEBF8 0%,#EEF5FB 55%,#F7FAFD 100%)!important}
+.cc__media img{mix-blend-mode:multiply}
+
+/* Social Chat "Contact Us!" button: stays (developer, 8 Dec 2026). On phones it sits above the
+   sticky "Book on WhatsApp · Call" bar (never over it) and shows the WhatsApp icon only, round. */
+@media (max-width:900px){
+  .qlwapp__container,#qlwapp{bottom:74px!important}
+}
+@media (max-width:767px){
+  .qlwapp .qlwapp__text,#qlwapp .qlwapp-toggle .qlwapp-text{display:none!important}
+  .qlwapp .qlwapp__button,#qlwapp .qlwapp-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:52px!important;min-width:52px!important;height:52px!important;padding:0!important;gap:0!important;border-radius:50%!important;margin:0 14px!important}
+  .qlwapp .qlwapp__icon,#qlwapp .qlwapp-toggle .qlwapp-icon{margin:0!important;font-size:24px!important}
+}
+
+/* ---- Phones (all pages, developer 8 Dec 2026): every board section in one column, nothing wider
+   than the screen, headings sized for 390px. The boards' own phone rules (.is-phone) come first. */
+@media (max-width:899px){
+  html,body{overflow-x:hidden}
+  img,iframe,video,table{max-width:100%}
+  .grid,.rv,.wy,.fx,.in,.ph__in,.band__in,.wy__panel,.rv__cards,.ls__p,.incl,.jobs-wrap,.bike-top,.bike-info{grid-template-columns:1fr!important}
+  .grid4,.grid5,.ccs,.bn,.mo,.wy__row{grid-template-columns:1fr 1fr!important}
+  [style*="display:flex"]{flex-wrap:wrap}
+  [style*="flex-direction:column"]{flex-wrap:nowrap!important}
+  [style*="display:flex"]>.btn{flex:1 1 auto}
+  h1.h,.h1,.ph__h1{font-size:44px!important;line-height:1}
+  h2.h,.sec-h{font-size:32px!important}
+  h3.h{font-size:22px}
+  .phero{padding:40px 0 36px!important}
+  .phero .h{font-size:42px!important}
+  .phero .btn{white-space:normal;text-align:center;line-height:1.3;max-width:100%;padding-top:10px;padding-bottom:10px} /* A long button text goes on 2 lines (German Contact page, client, 23 Dec 2026). */
+  /* A long translated button text goes on 2 lines, so its box stays inside the screen (German monthly rent, Japanese shop box, client, 28 Dec 2026). */
+  main .btn[style*="align-self:flex-start"],main [style*="flex-wrap:wrap"]>.btn{white-space:normal;text-align:center;line-height:1.3;max-width:100%;padding-top:10px;padding-bottom:10px}
+  .crumb{font-size:13px;flex-wrap:wrap}
+  .card2{padding:20px!important}
+  .cta2{flex-direction:column;align-items:flex-start;gap:18px;padding:28px 22px!important}
+  .cta2 .h{font-size:34px!important}
+  .sec{padding-top:44px!important;padding-bottom:44px!important}
+  section[style*="padding:20px 0 96px"]{padding-bottom:48px!important}
+  .fx__stage,.bike-stage{height:260px!important}
+  .fx__prices{gap:6px}
+  .fx__p{padding:10px}
+  .fx__p b{font-size:20px}
+  .bike-dates{grid-template-columns:1fr 1fr}
+  .blog-card--big .blog-card__title{font-size:28px!important}
+  .rv__score{font-size:64px!important}
+  .tab{min-height:40px;padding:0 14px;font-size:13px}
+  .blog-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .blog-tabs .tab{flex:none}
+  .wy__tabs{flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px}
+  .wy__tab{flex:none;padding:12px 14px;font-size:15px}
+  .bike-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px}
+  .bike-thumbs .fx__it{padding:4px!important}
+  .bike-thumbs .fx__thumb{height:60px!important}
+  .bike-thumbs .fx__thumb img{max-height:52px!important}
+  .blog-tabs,.wy__tabs,.pills{scrollbar-width:none}
+  .blog-tabs::-webkit-scrollbar,.wy__tabs::-webkit-scrollbar,.pills::-webkit-scrollbar{display:none}
+  .tile{min-height:220px!important;padding:20px!important}
+  .ab__stamp{right:8px!important;bottom:-16px!important;width:118px!important;height:118px!important}
+  .ab__stamp b{font-size:30px}
+  .ab__stamp span{font-size:10px;letter-spacing:.02em}
+  .ab__stats{flex-wrap:wrap;gap:18px}
+}
+@media (max-width:420px){
+  .grid4,.grid5,.bn,.mo{grid-template-columns:1fr!important}
+}
+
+/* Footer on phones (developer, 8 Dec 2026): compact, two columns for the link lists,
+   brand and contact full width, links easy to tap, the bottom line centred. */
+@media (max-width:899px){
+  .foot>.wrap{padding-top:44px!important;padding-bottom:96px!important;gap:28px!important}
+  .foot>.wrap>div:first-child{display:grid!important;grid-template-columns:1fr 1fr!important;gap:28px 18px!important}
+  .foot>.wrap>div:first-child>div:nth-child(1){grid-column:1/-1;align-items:center;text-align:center}
+  .foot>.wrap>div:first-child>div:nth-child(1) [aria-label="Social media"]{justify-content:center}
+  .foot>.wrap>div:first-child>div:nth-child(4),
+  .foot>.wrap>div:first-child>div:nth-child(5){grid-column:1/-1;background:rgba(255,255,255,.06);border-radius:14px;padding:16px 18px}
+  .foot>.wrap>div:first-child>div{gap:8px!important}
+  .foot strong{font-size:18px}
+  .foot a,.foot span{line-height:1.5}
+  .foot>.wrap>div:first-child>div:nth-child(2) a,.foot>.wrap>div:first-child>div:nth-child(3) a{padding:3px 0}
+  .foot>.wrap>div:last-child{flex-direction:column!important;align-items:center;text-align:center;gap:8px!important;font-size:13px}
+  .foot .nav__sub{display:none!important}
+}
+
+/* Bike page price: Day / Week / Month toggle + one price, like the homepage (developer, 8 Dec 2026). */
+.bike-price{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.bike-price__line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bike-price__line b{font-size:44px;line-height:1;font-weight:800}
+.bike-price__line span{font-size:16px}
+.bike-price__line em{font-style:normal;font-weight:700;font-size:13px;color:#1F8A4C;background:#E7F8EE;border-radius:999px;padding:4px 10px;margin-left:6px}
+.bike-price__line em[hidden]{display:none}
+
+/* Similar scooters on bike pages: one price per card + one Day / Week / Month toggle, like the homepage. */
+.sim-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sim-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.sim-price b{font-size:26px;font-weight:700}
+.sim-price span{font-size:14px}
+.sim-price em{font-style:normal;font-weight:700;font-size:12px;color:#1F8A4C;background:#E7F8EE;border-radius:999px;padding:3px 9px;margin-left:4px}
+.sim-price em[hidden]{display:none}
+.sim-actions{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+.sim-actions .btn{flex:1;min-height:44px}
+.bike-similar .bk__body{display:flex;flex-direction:column;gap:8px}
+
+/* Videos: 16:9 boxes that never overlap (some phone browsers ignore aspect-ratio on buttons). */
+.video{aspect-ratio:auto!important;height:0!important;padding:56.25% 0 0!important}
+.video--more{background:linear-gradient(135deg,var(--blue) 0%,#0E4F82 100%);text-decoration:none}
+.video--more::after{background:none}
+@media (max-width:600px){
+  .grid4:has(.tile),.wrap.grid4{grid-template-columns:1fr!important}
+}
+
+/* Contact page: the theme's own contact form (MRB / MCRB fields) in the board style. */
+.board-form .contact-form{display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.board-form .contact-form__head{display:flex;flex-direction:column;gap:6px}
+.board-form .contact-form__title{margin:0;font-family:var(--font-head);font-style:italic;font-weight:800;text-transform:uppercase;font-size:36px;line-height:1}
+.board-form .contact-form__head p{margin:0;color:var(--muted);font-size:14px}
+.board-form .chips{margin:0;padding:0;border:0}
+.board-form .chips legend{padding:0 0 10px;font-size:14px;font-weight:700}
+.board-form .chips__list{display:flex;flex-wrap:wrap;gap:8px}
+.board-form .chip{color:var(--ink);display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1.5px solid var(--line-strong);border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;background:#fff}
+.board-form .chip:has(input:checked){border-color:var(--blue);background:var(--blue-wash)}
+.board-form .chip input{width:16px;height:16px;margin:0;accent-color:var(--blue)}
+.board-form .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.board-form .field{display:flex;flex-direction:column;gap:6px;flex:none}
+.board-form .field label{font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink)}
+.board-form .field input,.board-form .field select,.board-form .field textarea{min-height:48px;border:1.5px solid var(--line-strong);border-radius:10px;padding:0 12px;font:500 15px var(--font-text);color:var(--ink);background:#fff;width:100%}
+.board-form .field textarea{padding:12px;min-height:110px}
+.board-form .field__phone{display:flex;gap:8px}
+.board-form .field__phone select{flex:none;width:96px}
+.board-form .field__optional{color:var(--muted);font-weight:500}
+.board-form .btn--primary{background:var(--blue);color:#fff;border:0;border-radius:12px;min-height:54px;font:700 16px var(--font-text);cursor:pointer;width:100%}
+.board-form .btn--primary:hover{background:var(--blue-hover)}
+.board-form .notice{margin:0;padding:12px 14px;border-radius:10px;font-weight:600;border-left:4px solid}
+.board-form .notice--ok{background:#E7F8EE;color:#0F5132;border-color:#2E7D4F}
+.board-form .notice--error{background:#FDECEC;color:#842029;border-color:#C62828}
+@media (max-width:600px){.board-form .form-grid{grid-template-columns:1fr}.board-form .contact-form{padding:20px}}
+
+/* Homepage hero like the old site (developer, 8 Dec 2026): the rider and his scooter show between
+   the "Rent a Scooter" button and the booking bar (photo from its bottom edge, taller hero). */
+@media (min-width:900px){.hero{min-height:0!important;background-position:center 100%!important}.hero>.wrap:first-child{padding-top:56px!important;padding-bottom:calc(13.5vw + 70px)!important}.hero .h{line-height:.95}.hero__sub{margin:12px 0 22px!important}} /* Text a little lower; the space under the button grows with the screen width, so the button never covers the rider on wide screens (developer, 8 Dec 2026). */
+
+/* Sticky header like MCRB (developer, 8 Dec 2026): the logo + menu row stays at the top when scrolling;
+   the dark top bar scrolls away. Below the WordPress admin bar when logged in. */
+.header{position:sticky;top:0;z-index:60}
+html{scroll-padding-top:110px}
+body.admin-bar .header{top:32px}
+@media (max-width:782px){body.admin-bar .header{top:46px}}
+@media (max-width:600px){body.admin-bar .header{top:0}}
+
+/* Phones: the rider shows too (developer, 8-9 Dec 2026). The photo sits behind the headline part only,
+   from its bottom edge; the booking card overlaps the bottom of the photo a little (at the rider's
+   feet) and the space behind the rest of the card is white. */
+@media (max-width:899px){
+  .hero{background:#fff!important}
+  .hero::before{display:none!important}
+  .hero>.wrap:first-child{padding-top:100px!important;padding-bottom:300px!important;background:linear-gradient(180deg,rgba(15,20,24,.35),rgba(15,20,24,.45) 55%,rgba(15,20,24,.55)),url("https://rentascooterbangkok.com/wp-content/uploads/2022/07/wallpaper-home.webp") 50% 100%/cover no-repeat}
+  .hero>.wrap:last-child{margin-top:-36px!important;margin-bottom:0!important}
+  .hero .booking{box-shadow:0 12px 32px rgba(20,30,40,.18)!important}
+}
+
+/* Monthly price table on phones: a real 4-column table, smaller, never one cell per line (developer, 9 Dec 2026). */
+@media (max-width:899px){
+  [style*="grid-template-columns:1.5fr 1fr 1fr 1fr"]{grid-template-columns:1.6fr 1fr 1fr 1fr!important;font-size:14px;align-items:center}
+  [style*="grid-template-columns:1.5fr 1fr 1fr 1fr"]>*{padding:12px 8px!important}
+  [style*="grid-template-columns:1.5fr 1fr 1fr 1fr"]>:first-child{padding-left:14px!important}
+  [style*="grid-template-columns:1.5fr 1fr 1fr 1fr"][style*="uppercase"]{font-size:11px}
+}
+
+/* Logo + menu row like MCRB (developer, 9 Dec 2026): wider row, logo at the left edge, menu in the
+   middle with pill hover / current item, a bigger "Book on WhatsApp" button at the right edge.
+   Smaller when the page is scrolled (html.is-scrolled, set by rasb-home.js). */
+.header{box-shadow:none;transition:box-shadow .2s ease}
+.header .header__in{max-width:1440px;padding:0 40px;gap:28px;min-height:80px;transition:min-height .2s ease}
+.header .header__in>a:first-child img{height:48px!important;transition:height .2s ease}
+.header .nav{flex:1;justify-content:safe center;gap:4px!important}
+.header .nav a{display:block;padding:9px 9px;border-radius:10px;font-size:14.5px!important;font-weight:700}
+.header .nav a:hover{color:var(--blue);background:var(--blue-wash)}
+.header .nav a[aria-current]{color:var(--blue);background:var(--blue-wash)}
+.header .header__in>.btn-wa{min-height:48px;padding:0 20px!important;font-size:15px;font-weight:700;border-radius:12px}
+html.is-scrolled .header{box-shadow:0 6px 24px rgba(20,30,40,.08)}
+html.is-scrolled .header .header__in{min-height:66px}
+html.is-scrolled .header .header__in>a:first-child img{height:40px!important}
+html.is-scrolled .header .header__in>.btn-wa{min-height:42px}
+@media (max-width:1500px){.header .header__in{padding:0 24px;gap:16px}.header .nav a{padding:10px 7px;font-size:14.5px!important}.header .header__in>.btn-wa{padding:0 18px!important;font-size:15px}}
+@media (max-width:1320px){.header .header__in>a:first-child img{height:44px!important}.header .nav a{padding:10px 6px;font-size:14px!important}}
+@media (max-width:1260px){.header .header__in>.btn-wa{display:none}}
+/* 0.15.52 · Other languages (not EN / TH): the longer menu words did not fit next to "Book on WhatsApp" (de/es/fr: Contact hidden at ~1570px; client, 21 Dec 2026). A bit smaller, and a long item may go on 2 lines. EN and TH unchanged. */
+@media (min-width:1181px){html:not([lang^="en"]):not([lang^="th"]) .header .nav{gap:2px!important}html:not([lang^="en"]):not([lang^="th"]) .header .nav a{padding:6px 6px!important;font-size:13.5px!important;white-space:normal;max-width:10.5em;text-align:center;line-height:1.15}html:not([lang^="en"]):not([lang^="th"]) .header .nav__dd>a{white-space:nowrap;max-width:none}}
+@media (max-width:1180px){
+  .header .header__in{min-height:72px}
+  .header .header__in>a:first-child img{height:46px!important}
+  .header .header__in>.btn-wa{display:none}
+  html.is-scrolled .header .header__in{min-height:64px}
+  html.is-scrolled .header .header__in>a:first-child img{height:40px!important}
+}
+@media (max-width:599px){.header .header__in{padding:0 16px}.header .header__in>a:first-child img{height:40px!important}}
+
+/* Phones like MCRB (developer, 9 Dec 2026): no dark top bar, only the logo + menu button row, sticky.
+   EN | TH moves into the open menu. */
+.nav__lang{display:none}
+@media (max-width:899px){
+  .top{display:none!important}
+  .nav.is-open .nav__lang{display:block;padding:14px 4px 6px;border-top:1px solid var(--line);font-weight:600}
+  .nav.is-open .nav__lang a{display:inline;padding:0 6px;border:0}
+  .header .header__in{min-height:72px}
+}
+/* The open phone menu takes the full width under the logo row (the desktop "flex:1" must not apply). */
+@media (max-width:1180px){.header .nav.is-open{flex:1 1 100%;justify-content:flex-start;gap:0!important}.header .nav.is-open a{border-radius:0}}
+
+/* Smooth sticky header like MCRB (developer, 9 Dec 2026): everything that shrinks moves in 0.2 s, and the
+   header gets a bottom margin equal to what it loses, so the page under it never jumps. */
+.header{margin-bottom:0;transition:box-shadow .2s ease,margin-bottom .2s ease}
+.header .header__in,.header .header__in>a:first-child img,.header .header__in>.btn-wa,.header .nav a{transition:min-height .2s ease,height .2s ease,padding .2s ease,color .2s ease,background-color .2s ease}
+html.is-scrolled .header{margin-bottom:14px}
+@media (max-width:1180px){html.is-scrolled .header{margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.header,.header *{transition:none!important}}
+
+/* Sticky header on phones too (developer, 9 Dec 2026): "overflow-x:hidden" on html / body (set by another
+   style sheet on phones) breaks position:sticky. "clip" hides sideways overflow the same way and keeps
+   the header sticky, like MCRB. */
+html,body{overflow-x:clip!important}
+
+/* Phones: the booking card no longer hangs over the reviews section, so less space above the reviews (developer, 9 Dec 2026). */
+@media (max-width:899px){.rv-light{padding-top:36px!important;padding-bottom:20px!important}}
+
+/* Phones: the 3 Google reviews as a swipe row with dots, like MCRB (developer, 9 Dec 2026). */
+.rv-dots{display:none}
+@media (max-width:899px){
+  .rv-light .grid3{display:flex!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+  .rv-light .grid3::-webkit-scrollbar{display:none}
+  .rv-light .grid3>.review{flex:0 0 86%;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;min-height:250px;background:#fff!important;border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+  .rv-light .grid3>.review p{margin:0;flex:1;color:var(--ink);font-size:17px;line-height:1.55}
+  .rv-light .grid3>.review p::before{content:"\201C"}
+  .rv-light .grid3>.review p::after{content:"\201D"}
+  .rv-light .grid3>.review span{font-size:20px;letter-spacing:2px}
+  .rv-light .grid3>.review strong::after{content:" \00B7  Google";font-weight:400;color:var(--muted)}
+  .rv-dots{display:flex;justify-content:center;gap:10px;margin-top:-6px}
+  .rv-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:#C9D9E6;cursor:pointer;transition:width .2s,background-color .2s}
+  .rv-dots button[aria-current="true"]{width:28px;background:var(--dark,#1E2328)}
+}
+
+/* Phones: map + "Bangkok office" as ONE card like MRB's "Visit the shop" (developer, 9 Dec 2026):
+   a shorter map on top, the dark info panel right under it, same words and buttons.
+   0.15.55: also while the map is still the "Show the map" box (nothing jumps when the map appears), and only where the map
+   is the first block (Home, About): on Contact-Us these rules squeezed the "Office address" card once the map was open. */
+@media (max-width:899px){
+  .sec:has(>.wrap>div:first-child>:is(.map-click,iframe[title*="Google Maps"]))>.wrap{gap:0!important}
+  .sec:has(>.wrap>div:first-child>:is(.map-click,iframe[title*="Google Maps"]))>.wrap>div:first-child{min-height:0!important;height:260px;border-radius:18px 18px 0 0!important;border-bottom:0!important}
+  .sec:has(>.wrap>div:first-child>:is(.map-click,iframe[title*="Google Maps"]))>.wrap>div:first-child>:is(.map-click,iframe){min-height:0!important;height:260px!important}
+  .sec:has(>.wrap>div:first-child>:is(.map-click,iframe[title*="Google Maps"]))>.wrap>div:last-child{background:var(--dark-2,#1E2328)!important;color:#E3E9EF;border:0!important;border-radius:0 0 18px 18px!important;padding:26px 22px!important}
+  .sec:has(>.wrap>div:first-child>:is(.map-click,iframe[title*="Google Maps"]))>.wrap>div:last-child .h{color:#fff;font-size:36px!important}
+  .sec:has(>.wrap>div:first-child>:is(.map-click,iframe[title*="Google Maps"]))>.wrap>div:last-child .eyebrow{color:#7CC0F2}
+  .sec:has(>.wrap>div:first-child>:is(.map-click,iframe[title*="Google Maps"]))>.wrap>div:last-child .muted{color:#A9B4BF!important}
+  .sec:has(>.wrap>div:first-child>:is(.map-click,iframe[title*="Google Maps"]))>.wrap>div:last-child .btn-soft{background:transparent;color:#fff;border:2px solid #fff}
+  .sec:has(>.wrap>div:first-child>:is(.map-click,iframe[title*="Google Maps"]))>.wrap>div:last-child>a:last-child{color:#7CC0F2}
+}
+
+/* Social Chat "Contact Us!" button hidden on every page, computer and phone (developer, 9 Dec 2026).
+   The plugin stays as it is (rule: plugins untouched); WhatsApp stays in the header, the booking
+   bar and the phone bar. */
+.qlwapp,#qlwapp,.qlwapp__container{display:none!important}
+
+/* ===== FAQ page in MCRB's layout, RASB colours (developer, 9 Dec 2026) ===== */
+.fq-hero{position:relative;overflow:hidden;background:var(--dark-2,#1E2328);color:#fff;padding:56px 0 64px}
+.fq-hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.fq-crumb{font-size:13px;color:#A9B4BF;display:flex;gap:8px}.fq-crumb a{color:#C9D3DC;text-decoration:none}.fq-crumb a:hover{color:#fff}
+.fq-pill{border:1.5px solid #2F8FD8;color:#7CC0F2;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.fq-hero h1{font-size:84px;line-height:.95;margin:0}
+.fq-sub{margin:0;max-width:560px;font-size:18px;line-height:1.55;color:#C9D3DC}
+.fq-search{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;background:#fff;border-radius:14px;padding:6px 6px 6px 16px;color:var(--muted)}
+.fq-search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;color:var(--ink);background:transparent;padding:10px 0}
+.fq-search .btn{min-height:44px;padding:0 20px}
+.fq-mark{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:300px;height:300px;border-radius:50%;border:34px solid rgba(47,143,216,.14);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-style:italic;font-weight:800;font-size:200px;line-height:1;color:#2F8FD8;pointer-events:none}
+.fq-body{background:var(--blue-wash);padding:56px 0 80px}
+.fq-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
+.fq-side{position:sticky;top:110px;display:flex;flex-direction:column;gap:20px}
+.fq-label{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.fq-topics{display:flex;flex-direction:column;gap:4px}
+.fq-topics a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;transition:background-color .2s,color .2s}
+.fq-topics a span{min-width:24px;height:24px;border-radius:99px;background:#DCE8F3;color:var(--ink);font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.fq-topics a:hover{background:#fff}
+.fq-topics a[aria-current="true"]{background:var(--dark-2,#1E2328);color:#fff}
+.fq-topics a[aria-current="true"] span{background:#7CC0F2;color:var(--dark-2,#1E2328)}
+.fq-ask{background:var(--blue);color:#fff;border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.fq-ask h3{margin:0;font-size:30px;color:#fff}.fq-ask p{margin:0;color:#E3F0FA;font-size:14px}
+.fq-main{display:flex;flex-direction:column;gap:20px;min-width:0}
+.fq-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.fq-facts>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:4px}
+.fq-facts span{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fq-facts b{font-size:26px;line-height:1.1;text-transform:uppercase}
+.fq-facts small{font-size:13px;color:var(--muted);line-height:1.45}
+.fq-group{display:flex;flex-direction:column;gap:12px;margin-top:20px;scroll-margin-top:110px}
+.fq-gh{display:flex;align-items:center;gap:14px;margin:0 0 6px;font-family:var(--font-head);font-style:italic;font-weight:800;font-size:40px;line-height:1;text-transform:uppercase}
+.fq-gh span{flex:none;width:42px;height:42px;border-radius:12px;background:#CFE6F8;color:var(--ink);font-size:20px;display:inline-flex;align-items:center;justify-content:center}
+details.fq{background:#fff;border:1.5px solid var(--line);border-radius:16px;transition:border-color .2s}
+details.fq[open]{border-color:var(--ink)}
+details.fq>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font-weight:700;font-size:17px;color:var(--ink)}
+details.fq>summary::-webkit-details-marker{display:none}
+details.fq>summary i{flex:none;position:relative;width:32px;height:32px;border-radius:8px;background:var(--blue-wash)}
+details.fq>summary i::before,details.fq>summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--ink);border-radius:2px;transition:transform .2s}
+details.fq>summary i::after{transform:rotate(90deg)}
+details.fq[open]>summary i{background:var(--blue)}
+details.fq[open]>summary i::before{background:#fff}
+details.fq[open]>summary i::after{transform:rotate(0);background:#fff}
+.fq-a{padding:0 20px 20px;max-width:760px}
+.fq-a p{margin:0 0 10px;line-height:1.7;color:var(--ink)}
+.fq-a p.fq-old{color:var(--muted)}
+.fq-a p:last-child{margin-bottom:0}
+.fq-none{margin:10px 0;color:var(--muted)}
+.fq-video{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.fq-video h2{margin:0;font-size:30px}
+@media (max-width:899px){
+  .fq-hero{padding:32px 0 40px}
+  .fq-hero h1{font-size:56px}
+  .fq-sub{font-size:16px}
+  .fq-mark{display:none}
+  .fq-body{padding:24px 0 48px}
+  .fq-grid{grid-template-columns:1fr;gap:20px}
+  .fq-side{position:static;display:contents}
+  .fq-topics{order:-1;flex-direction:row;overflow-x:auto;gap:8px;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+  .fq-topics::-webkit-scrollbar{display:none}
+  .fq-label{display:none}
+  .fq-topics a{flex:none;padding:9px 12px;background:#fff;border:1px solid var(--line);font-size:14px}
+  .fq-ask{order:3}
+  .fq-main{order:2}
+  .fq-facts{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .fq-facts>div{padding:12px 10px}
+  .fq-facts b{font-size:17px}
+  .fq-facts small{font-size:11.5px}
+  .fq-gh{font-size:30px}
+  .fq-gh span{width:36px;height:36px;font-size:17px}
+  details.fq>summary{padding:16px;font-size:16px}
+  .fq-a{padding:0 16px 16px}
+  .fq-video h2{font-size:24px}
+}
+
+/* Computer: the photo ends above the booking bar, so nothing covers the rider and his bike
+   (developer, 9 Dec 2026, "booking bar under the photo"). Same photo height as before; text a bit lower. */
+@media (min-width:900px){
+  .hero{background:#fff!important}
+  .hero::before{display:none!important}
+  .hero>.wrap:first-child{max-width:none!important;width:100%;padding-top:110px!important;padding-bottom:calc(13.5vw + 124px)!important;background:linear-gradient(180deg,rgba(15,20,24,.35) 0%,rgba(15,20,24,.4) 60%,rgba(15,20,24,.15) 100%),url("https://rentascooterbangkok.com/wp-content/uploads/2022/07/wallpaper-home.webp") 50% 100%/cover no-repeat}
+  .hero>.wrap:first-child h1{max-width:1150px;margin-inline:auto}
+  /* The booking bar comes up to the rider's feet, never over him (developer, 9 Dec 2026): the feet are ~3.5% of the
+     screen width above the photo's bottom edge (photo as wide as the screen). */
+  .hero>.wrap:last-child{position:relative;z-index:2;margin-top:calc(-3.3vw)!important;margin-bottom:0!important}
+}
+/* The booking bar no longer hangs over the reviews section on the computer either: normal space above the reviews. */
+@media (min-width:900px){.rv-light{padding-top:64px!important}}
+
+/* No thin line under the booking bar, computer and phone (developer, 9 Dec 2026). */
+.rv-light{border-top:0!important}
+
+/* ===== Homepage hero, sample 2 (developer, 9 Dec 2026): full photo + booking card; phone design B ===== */
+.hero2{position:relative;color:#fff;background:#2c3a2e url("https://rentascooterbangkok.com/wp-content/uploads/2022/07/wallpaper-home.webp") 50% 100%/cover no-repeat}
+.hero2::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,19,24,.88) 0%,rgba(14,19,24,.55) 42%,rgba(14,19,24,.05) 72%)}
+.hero2>.wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) 420px;gap:48px;align-items:center;min-height:min(calc(100vh - 150px),760px);padding-top:56px;padding-bottom:56px}
+.hero2__eyebrow{display:inline-flex;align-items:center;gap:10px;color:#7CC0F2;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.hero2__eyebrow::before{content:"";width:34px;height:3px;border-radius:3px;background:#7CC0F2;box-shadow:0 6px 0 rgba(124,192,242,.5)}
+.hero2 h1{font-size:clamp(50px,5.6vw,88px);line-height:.95;margin:16px 0 14px;color:#fff}
+.hero2__lead{font-size:21px;margin:0 0 24px;color:#E3E9EF}
+.hero2__chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.hero2__chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.hero2__cta{min-height:54px;padding:0 30px}
+.hero2__mphoto,.hero2__macts{display:none}
+.hero2__card{background:rgba(255,255,255,.97);color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.hero2__card h2{font-size:34px;margin:0 0 4px}
+.hero2__sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+.hero2__card .booking{display:flex;flex-direction:column;gap:14px;background:none!important;box-shadow:none!important;padding:0!important;border:0;margin:0;border-radius:0}
+.hero2__card .field{width:100%;flex:none!important;min-width:0}
+.hero2__card .field select,.hero2__card .field input{width:100%}
+.hero2__row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hero2__card .btn-wa{width:100%;min-height:52px}
+.booking__est{margin:0;font-size:13.5px;color:var(--muted)}.booking__est b{color:var(--ink)}
+.hero2__meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.hero2__meta span:last-child{text-align:right}.hero2__meta b{color:var(--ink)}
+.hero2__strip{background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap}
+.hero2__strip div{display:inline-block;padding:14px 0;animation:hero2mq 28s linear infinite;font-family:var(--font-head);font-style:italic;font-weight:800;font-size:22px;text-transform:uppercase}
+.hero2__strip span{margin:0 26px}.hero2__strip i{color:#7CC0F2;font-style:normal}
+@keyframes hero2mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.hero2__strip div{animation:none}}
+/* Phone design B: headline, photo card (2:1, reviews badge), 2 buttons, chips, booking card */
+@media (max-width:899px){
+  .hero2{background:#1E2328}
+  .hero2::before{display:none}
+  .hero2>.wrap{display:block;min-height:0;padding:26px 16px 24px}
+  .hero2 h1{font-size:46px;margin:12px 0 8px}
+  .hero2__lead{font-size:17px;margin:0 0 16px}
+  .hero2__mphoto{display:block;position:relative;margin:0 0 16px;border-radius:22px;overflow:hidden;aspect-ratio:2/1;background:#2c3a2e url("https://rentascooterbangkok.com/wp-content/uploads/2022/07/wallpaper-home.webp") 50% 100%/auto 160% no-repeat}
+  .hero2__mphoto b{position:absolute;right:12px;top:12px;background:rgba(30,35,40,.88);color:#fff;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:600}
+  .hero2__mphoto b i{font-style:normal;color:#FBBF24;font-family:var(--font-head);font-size:20px;display:block;line-height:1}
+  .hero2__macts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+  .hero2__macts .btn{min-height:48px;padding:0 10px;font-size:15px}
+  .hero2__line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+  .hero2__cta{display:none}
+  .hero2__chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 16px 0;padding-right:16px;scrollbar-width:none}
+  .hero2__chips::-webkit-scrollbar{display:none}
+  .hero2__chips span{flex:none;font-size:13px;padding:8px 13px}
+  .hero2__card{padding:20px;border-radius:22px}
+  .hero2__card h2{font-size:28px}
+  .hero2__strip div{font-size:18px;padding:12px 0}
+}
+/* 0.15.50 · Thai home headline on small phones (client, 17 Dec 2026): "ร้านเช่าสกู๊ตเตอร์" was cut at 360px (44px). /th/ only, up to 420px. */
+@media (max-width:420px){html[lang^="th"] .hero2 h1{font-size:38px!important}}
+/* Phone: no "WhatsApp us" button in the hero (developer, 9 Dec 2026); "Rent a Scooter" takes the full width. */
+@media (max-width:899px){.hero2__macts{grid-template-columns:1fr}.hero2__macts .hero2__line{display:none}}
+
+/* Trust bar under the hero (developer, 9 Dec 2026, strip option 2): 4 facts, no movement. Computer: one row; phone: 2 x 2. */
+.hero2__trust{background:var(--dark-2,#1E2328);color:#fff}
+.hero2__trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:22px;padding-bottom:22px}
+.hero2__t{display:flex;align-items:center;gap:14px;padding:6px 22px;border-left:1px solid rgba(255,255,255,.12)}
+.hero2__t:first-child{border-left:0;padding-left:0}
+.hero2__ic{flex:none;width:44px;height:44px;padding:11px;border-radius:12px;background:rgba(47,143,216,.18);color:#7CC0F2}
+.hero2__t b{display:block;font-family:var(--font-head);font-style:italic;font-weight:800;font-size:28px;line-height:1;text-transform:uppercase}
+.hero2__t small{color:#A9B4BF;font-size:13px}
+@media (max-width:899px){
+  .hero2__trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 16px}
+  .hero2__t{border-left:0;padding:0;gap:10px}
+  .hero2__ic{width:38px;height:38px;padding:9px}
+  .hero2__t b{font-size:22px}
+  .hero2__t small{font-size:12px}
+}
+
+/* Phone menu like MCRB (developer, 9 Dec 2026): EN / TH tabs at the top, one line per item with a thin
+   divider, "About" opens with a chevron, a big green "Book on WhatsApp" button at the bottom. */
+.nav__chev{display:none}
+.nav__wa,.header .nav>a.nav__wa{display:none!important}
+@media (max-width:1180px){
+  .header .nav.is-open{max-height:calc(100dvh - 72px);overflow:auto;padding:12px 0 20px;border-top:1px solid var(--line)}
+  .nav.is-open .nav__lang{display:flex!important;align-items:center;gap:6px;order:-1;padding:4px 0 12px!important;border:0!important;font-size:0}
+  .nav.is-open .nav__lang span{display:flex;gap:6px;font-size:0}
+  .nav.is-open .nav__lang a{display:inline-flex!important;align-items:center;justify-content:center;min-width:54px;height:44px;padding:0 14px!important;border:0!important;border-radius:10px;font-size:15px!important;font-weight:700!important;color:var(--muted)!important;background:transparent}
+  .nav.is-open .nav__lang a[style*="font-weight"]{background:var(--dark-2,#1E2328);color:#fff!important}
+  .header .nav.is-open>a,.header .nav.is-open .nav__dd>a{display:block;padding:15px 8px!important;border-radius:0!important;border-bottom:1px solid var(--line);font-size:16px!important;background:transparent}
+  .header .nav.is-open>a[aria-current],.header .nav.is-open .nav__dd>a[aria-current]{color:var(--blue);background:transparent}
+  .nav.is-open .nav__dd{position:relative;display:block}
+  .nav.is-open .nav__dd>a{padding-right:52px!important}
+  .nav.is-open .nav__caret{display:none}
+  .nav.is-open .nav__chev{display:flex;align-items:center;justify-content:center;position:absolute;right:0;top:4px;width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;transition:transform .2s}
+  .nav.is-open .nav__dd.is-open .nav__chev{transform:rotate(180deg)}
+  .nav.is-open .nav__sub{display:none!important;position:static!important;box-shadow:none!important;border:0!important;padding:0 0 0 14px!important;background:transparent!important;min-width:0!important}
+  .nav.is-open .nav__dd.is-open .nav__sub{display:block!important}
+  .nav.is-open .nav__sub a{display:block;padding:13px 8px!important;border-bottom:1px solid var(--line);font-size:15px!important;color:var(--ink)}
+  .header .nav.is-open>a.nav__wa{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:20px;padding:0 20px!important;font-size:16px!important;font-weight:700;border-radius:12px!important;border-bottom:0!important;background:var(--wa)!important;color:#0b2a17!important}
+}
+
+/* 0.13.0 · Plain page layout (client, 11 Dec 2026): language copies (-fr / -jp / -ru) and party pages (inc/special-pages.php) */
+.plain-page{padding:28px 0 72px}
+.plain-page .container{max-width:880px;margin:0 auto;padding:0 20px}
+.plain-page__title{font-family:var(--font-head);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:10px 0 20px;color:var(--ink)}
+.plain-notice{margin:0 0 26px;padding:14px 18px;border-radius:12px;background:var(--blue-wash);border:1px solid var(--line,#D3E3F1);font-size:16px;line-height:1.5;color:var(--ink)}
+.plain-notice a{color:var(--blue,#1A6FAF);font-weight:700}
+.plain-page .prose img{max-width:100%;max-height:360px;width:auto;height:auto;object-fit:contain}
+/* Party pages: no scooter booking buttons, no sticky bar (party enquiries must not go to Nob). */
+body.rasb-party .header a[href*="wa.me"],
+body.rasb-party .top a[href*="wa.me"],
+body.rasb-party .foot a[href*="wa.me"],
+body.rasb-party>.bar{display:none!important}
+/* 0.15.49 · Party pages: the phone menu (open) showed "Book on WhatsApp" (its .nav.is-open rule beat the one above). Footer unchanged (client, 17 Dec 2026). */
+body.rasb-party .header .nav.is-open>a.nav__wa{display:none!important}
+/* 0.13.3 · Plain pages: old video link lines as click-to-play videos (client, 11 Dec 2026) */
+.plain-video{margin:0 0 24px;max-width:720px}
+.plain-video figcaption{margin-top:8px;font-size:13px;line-height:1.4;color:var(--muted);word-break:break-all}
+.plain-video figcaption a{color:var(--muted)}
+/* 0.14.0 · Brand pages (/product-category/…, step 4) */
+.brand-desc p{margin:0 0 12px}
+.brand-none{margin:0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--blue-wash);font-size:17px}
+.brand-none a,.brand-retired a{color:var(--blue);font-weight:700}
+.brand-retired{margin:0;font-size:15px;line-height:1.6}
+.bike-similar .bk__name a{color:inherit}
+/* 0.14.6 · Step 5: an old heading alone becomes a bold kicker line (inc/lonely-headings.php) */
+.old-kicker{margin:0 0 6px;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+/* 0.15.2 · TranslatePress floating language switcher hidden on every page (the theme has its own EN | TH; main.css is not loaded on the design pages) */
+#trp-floater-ls,.trp-floater-ls-names,.trp-floater-ls-codes,.trp-floating-switcher{display:none!important}
+
+/* Our Scooters, big scooters tab: link to /big-bike-rentals-bangkok/ (client, 11 Dec 2026, 0.15.9). */
+.fleet-more{margin:18px 0 0;font-weight:600}
+.fleet-more a{color:var(--blue,#1A6FAF);text-decoration:underline;text-underline-offset:3px}
+
+/* The box shown until the Google map appears by itself (0.15.55; click only from 0.15.10 to 0.15.54): it has the map's own size. */
+.map-click{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;min-height:300px;margin:0;padding:24px;border:0;cursor:pointer;font:inherit;color:var(--ink,#1E2328);text-align:center;
+background:linear-gradient(rgba(243,248,253,.82),rgba(243,248,253,.82)),repeating-linear-gradient(0deg,#D3E3F1 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,#D3E3F1 0 1px,transparent 1px 48px),#E9F2FB}
+.map-click b{font-size:18px;color:var(--blue,#1A6FAF);text-decoration:underline;text-underline-offset:3px}
+.map-click small{font-size:14px;color:#4B5560}
+.map-click__pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--blue,#1A6FAF);box-shadow:inset 0 0 0 9px var(--blue,#1A6FAF),inset 0 0 0 20px #fff;margin-bottom:6px}
+.map-click:hover b,.map-click:focus-visible b{color:#0F5A92}
+/* Our Scooters hero bike: width / height attributes keep their ratio (0.15.10). */
+.ph__bike img{height:auto}
+
+/* Night bot + notice popups on the RASB design pages (0.15.20, 15 Dec 2026): main.min.css is not loaded there,
+   so main.css section 25 (the theme's dark card, like MCRB) is copied here. The colours it needs, scoped to the popups. */
+.pum { --ink-2: #2B2B2B; --ink-line: #3A4148; --on-ink: #C9D3DC; --orange: #2F8FD8; --orange-hover: #4A9FE0; --yellow: #7CC0F2; --ink: #1E2328; --muted: #4A5562; --white: #FFFFFF; }
+/* 25. Popup Maker: the theme's dark card, CSS only. -----------------------
+   Holiday / maintenance notice (26980 on RASB; MCRB's 8376) and night bot (27355 on RASB; MCRB's is 8091, MRB's 8558). Their text is written in the
+   block editor with inline colours (has-black-color with !important, <mark
+   style="color:…">), so every colour here is forced on the content AND all
+   its descendants. Popup texts and settings stay in Popup Maker. */
+.pum .pum-container {
+	padding: 28px 28px 24px !important;
+	border: 1px solid var(--ink-line) !important;
+	border-radius: 16px !important;
+	background: var(--ink) !important;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, .35) !important;
+	color: var(--white) !important;
+	font-family: var(--font-text) !important;
+}
+.pum .pum-title {
+	margin: 0 44px 12px 0 !important;
+	color: var(--white) !important;
+	font-family: var(--font-head) !important;
+	font-size: 30px !important;
+	font-weight: 900 !important;
+	line-height: .95 !important;
+	text-transform: uppercase;
+	text-shadow: none !important;
+}
+.pum .pum-container .pum-content,
+.pum .pum-container .pum-content * {
+	color: var(--on-ink) !important;
+	font-family: var(--font-text) !important;
+	text-shadow: none !important;
+}
+.pum .pum-container .pum-content :is(h1, h2, h3, h4, h5, h6, strong, b),
+.pum .pum-container .pum-content :is(h1, h2, h3, h4, h5, h6, strong, b) * { color: var(--white) !important; }
+.pum .pum-container .pum-content mark { padding: 0 !important; background: transparent !important; }
+.pum .pum-content p, .pum .pum-content li { font-size: 15px; line-height: 1.55; }
+.pum .pum-content p { margin: 0 0 12px; }
+.pum .pum-content p:last-child { margin-bottom: 0; }
+.pum .pum-content p:empty { display: none; }
+.pum .pum-container .pum-content a,
+.pum .pum-container .pum-content a * { color: var(--yellow) !important; font-weight: 700; }
+.pum .pum-content .button, .pum .pum-content button, .pum .pum-content .wp-block-button__link,
+.pum .pum-content input[type="submit"], .pum .pum-content .btn, .pum .pum-content a[href*="wa.me"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 13px 20px !important;
+	border: 0 !important;
+	border-radius: 12px !important;
+	background: var(--orange) !important;
+	color: var(--ink) !important;
+	font-family: var(--font-text) !important;
+	font-size: 15px !important;
+	font-weight: 800 !important;
+	line-height: 1.3 !important;
+	text-align: center;
+	text-decoration: none !important;
+	cursor: pointer;
+}
+.pum .pum-container .pum-content a[href*="wa.me"] *,
+.pum .pum-container .pum-content .button *,
+.pum .pum-container .pum-content .wp-block-button__link * { color: var(--ink) !important; font-weight: 800 !important; }
+.pum .pum-content .button:hover, .pum .pum-content button:hover, .pum .pum-content .wp-block-button__link:hover,
+.pum .pum-content input[type="submit"]:hover, .pum .pum-content .btn:hover, .pum .pum-content a[href*="wa.me"]:hover { background: var(--orange-hover) !important; }
+.pum .pum-close {
+	position: absolute !important;
+	top: 14px !important;
+	right: 14px !important;
+	bottom: auto !important;
+	left: auto !important;
+	width: 36px !important;
+	height: 36px !important;
+	min-width: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 50% !important;
+	background: var(--ink-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / 16px no-repeat !important;
+	box-shadow: none !important;
+	color: transparent !important;
+	font-size: 0 !important;
+	line-height: 0 !important;
+	text-shadow: none !important;
+	cursor: pointer;
+}
+.pum .pum-close:hover { background-color: var(--orange) !important; }
+.pum .pum-close:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+/* Night bot (27355): small card at the bottom right on desktop (never over
+   the hero booking bar on the left). Its first two lines
+   ("🌙 Manager Sleeping?", "🤖 Use the Night Bot!") are the title; the
+   booking link is a full-width orange button. */
+#pum-27355 { z-index: 1999999990 !important; }
+#popmake-27355.pum-container {
+	top: auto !important;
+	right: 24px !important;
+	bottom: 24px !important;
+	left: auto !important;
+	width: calc(100vw - 48px) !important;
+	min-width: 0 !important;
+	max-width: 380px !important;
+	margin: 0 !important;
+	padding: 22px 22px 20px !important;
+	border-radius: 16px !important;
+}
+/* Only the first line (the bold "Team offline? Use our night bot") is a
+   heading; the paragraphs after it are body text (Manrope, Noto Sans Thai
+   on /th/), normal case, light grey. */
+#popmake-27355 .pum-content > :first-child,
+#popmake-27355 .pum-content > :first-child * {
+	margin: 0 !important;
+	color: var(--white) !important;
+	font-family: var(--font-head) !important;
+	font-size: 22px !important;
+	font-weight: 900 !important;
+	line-height: 1.1 !important;
+	text-transform: uppercase;
+}
+#popmake-27355 .pum-content > :first-child { margin: 0 44px 10px 0 !important; }
+#popmake-27355 .pum-content > :not(:first-child),
+#popmake-27355 .pum-content > :not(:first-child) * {
+	font-family: var(--font-text) !important;
+	font-size: 15px !important;
+	font-weight: 400;
+	line-height: 1.5 !important;
+	text-transform: none !important;
+}
+#popmake-27355 .pum-content > :not(:first-child) { color: var(--on-ink) !important; margin: 0 0 12px !important; }
+#popmake-27355 .pum-content > :not(:first-child) :is(strong, b) { font-weight: 800; }
+
+/* Maintenance / holiday notice (26980): only the popup title uses the
+   display font; headings inside the text are body-font lines. */
+#popmake-26980 .pum-content :is(h1, h2, h3, h4, h5, h6) {
+	margin: 0 0 8px !important;
+	font-family: var(--font-text) !important;
+	font-size: 17px !important;
+	font-weight: 800 !important;
+	line-height: 1.35 !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+}
+#popmake-27355 .pum-content a[href] { display: flex; width: 100%; margin-top: 4px; }
+
+/* Holiday / maintenance notice (26980 on RASB; MCRB's 8376) stays on top of the night bot. */
+#pum-26980, #popmake-26980 { z-index: 1999999999 !important; }
+
+@media (max-width: 899px) {
+	/* Phones: full width with a 12px margin, above the Book / Call bar. */
+	#popmake-27355.pum-container {
+		right: 12px !important;
+		bottom: calc(94px + env(safe-area-inset-bottom)) !important;
+		left: 12px !important;
+		width: auto !important;
+		max-width: none !important;
+		max-height: calc(100vh - 120px);
+		overflow-y: auto;
+	}
+}
+@media (max-width: 599px) {
+	.pum .pum-container { padding: 22px 18px 18px !important; }
+	.pum .pum-title { font-size: 26px !important; }
+}
+@media (max-width: 767px) {
+	/* Phones: the Night Bot is a compact bar just above the Book / Call bar
+	   (moon line + orange button + X, about 64–110px), and the page stays
+	   visible and usable around it. Only its first line (🌙 …) and the
+	   paragraph with the booking link are shown. */
+	#pum-27355 { background: transparent !important; pointer-events: none; }
+	#popmake-27355.pum-container {
+		right: 8px !important;
+		bottom: calc(80px + env(safe-area-inset-bottom)) !important;
+		left: 8px !important;
+		max-height: 120px;
+		padding: 10px 50px 10px 14px !important;
+		overflow: hidden;
+		border-radius: 14px !important;
+		pointer-events: auto;
+	}
+	#popmake-27355 .pum-title { display: none !important; }
+	#popmake-27355 .pum-content { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+	#popmake-27355 .pum-content > * { display: none !important; }
+	#popmake-27355 .pum-content > p:first-child,
+	#popmake-27355 .pum-content > :has(a[href]),
+	#popmake-27355 .pum-content > a[href] { display: block !important; margin: 0 !important; }
+	#popmake-27355 .pum-content > p:first-child,
+	#popmake-27355 .pum-content > p:first-child * {
+		flex: 1 1 140px;
+		margin: 0 !important;
+		font-family: var(--font-text) !important;
+		font-size: 14px !important;
+		font-weight: 800 !important;
+		line-height: 1.3 !important;
+		text-transform: none;
+	}
+	#popmake-27355 .pum-content a[href] { display: inline-flex !important; width: auto; margin: 0 !important; padding: 10px 14px !important; font-size: 14px !important; white-space: nowrap; }
+	#popmake-27355 .pum-close { top: 50% !important; right: 8px !important; width: 34px !important; height: 34px !important; transform: translateY(-50%); }
+
+	/* Holiday / maintenance notice: at most 60% of the screen, the text
+	   scrolls inside, the close button always stays in view. */
+	#popmake-26980.pum-container { max-height: 60vh; overflow: hidden !important; display: flex; flex-direction: column; }
+	#popmake-26980 .pum-title { flex: none; font-size: 22px !important; }
+	#popmake-26980 .pum-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+}
+
+/* Language switcher, 8 languages (step 12, client 15 Dec 2026): top bar "EN ▾" menu; phone menu: 8 code buttons, 4 per row. */
+.lang-dd{position:relative;display:inline-block}
+.lang-dd summary{list-style:none;cursor:pointer;font-weight:700;padding:2px 6px;border-radius:6px}
+.lang-dd summary::-webkit-details-marker{display:none}
+.lang-dd summary::after{content:"";display:inline-block;margin-inline-start:6px;border:4px solid transparent;border-top-color:currentColor;transform:translateY(2px)}
+.lang-dd summary:focus-visible{outline:2px solid var(--blue-soft,#7CC0F2);outline-offset:2px}
+.lang-dd[open] summary{background:rgba(255,255,255,.12)}
+.lang-dd__list{position:absolute;right:0;top:calc(100% + 8px);z-index:80;display:grid;gap:2px;min-width:190px;padding:6px;background:#fff;color:var(--ink,#1E2328);border:1px solid var(--line,#D3E3F1);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.lang-dd__list a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 10px;border-radius:8px;color:inherit!important;text-decoration:none;font-size:14px;font-weight:500}
+.lang-dd__list a b{font-size:12px;font-weight:700;color:var(--muted,#5B6670);letter-spacing:.04em}
+.lang-dd__list a:hover,.lang-dd__list a:focus-visible,.lang-dd__list a[aria-current]{background:var(--blue-wash,#F3F8FD)}
+.lang-dd__list a[aria-current] span{font-weight:700}
+html[dir=rtl] .lang-dd__list{right:auto;left:0}
+@media (max-width:1180px){
+  .nav.is-open .nav__lang span{flex-wrap:wrap;width:100%;max-width:100%}
+  .nav.is-open .nav__lang a{min-width:calc(25% - 6px)!important;padding:0 6px!important}
+}
+
+/* 0.15.54 (client, 22 Dec 2026, iPhone 17 Pro Max) */
+/* 1. Date fields: iOS draws its own wider box, so Return covered Pick-up and stuck out of the booking card.
+   Same style as MCRB's main.css (not loaded on the board pages: Home, bike pages, Contact). The bike type list gets the same box. */
+.field input[type="date"]{position:relative;display:block;width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;padding-right:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A5562' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3v4m8-4v4M4 10h16M5 5h14v15H5z'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat;background-size:18px;text-align:left}
+.field input[type="date"]::-webkit-date-and-time-value{min-height:1.3em;margin:0;text-align:left}
+.field input[type="date"]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+@supports (-moz-appearance:none){.field input[type="date"]{padding-right:12px!important;background-image:none}}
+.field select{-webkit-appearance:none;appearance:none;padding-right:38px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A5562' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat;background-size:18px}
+html[dir=rtl] .field input[type="date"],html[dir=rtl] .field select{background-position:left 12px center;text-align:right}
+@media (max-width:899px){.hero2__row{gap:10px}.hero2__row .field input[type="date"]{padding-left:12px!important;font-size:16px}}
+/* 2. Blog posts and standard pages: the label ("Scooter news") sat on top of the breadcrumb, because the bike photo badge style (.pill, absolute) also reached it. */
+.page-hero .pill{position:static;top:auto;align-self:flex-start}
+/* 3. Phone menu: the 8 languages in 2 rows of 4, and the last button stays above the bottom bar. */
+@media (max-width:1180px){
+  html.rasb-menu-open{overflow:hidden!important} /* html only (0.15.57): locking body too breaks the sticky header when the page is scrolled. */
+  .header .nav.is-open{max-height:calc(100dvh - 80px)}
+  html[dir=rtl] .nav.is-open .nav__chev{right:auto;left:0}
+  html[dir=rtl] .nav.is-open .nav__dd>a{padding-right:8px!important;padding-left:52px!important}
+  .nav.is-open .nav__lang span{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+  .nav.is-open .nav__lang a{width:100%;min-width:0!important;padding:0!important}
+}
+/* 0.15.56 (client, 22 Dec 2026): the menu stops above the bottom bar (exact height set in rasb-home.js) and is short enough to show
+   all 8 languages, 8 lines and "Book on WhatsApp" without scrolling on a normal phone, like MRB and MCRB. */
+@media (max-width:899px){
+  .header .nav.is-open{max-height:calc(100dvh - 150px);padding:8px 0 10px}
+  .nav.is-open .nav__lang{padding:0 0 6px!important}
+  .nav.is-open .nav__lang span{gap:4px 6px}
+  .nav.is-open .nav__lang a{height:36px}
+  .header .nav.is-open>a,.header .nav.is-open .nav__dd>a{padding-top:10px!important;padding-bottom:10px!important;line-height:20px}
+  .nav.is-open .nav__chev{top:0;height:40px}
+  .header .nav.is-open>a.nav__wa{min-height:48px;margin-top:10px;flex:none}
+}
+/* 0.15.57 (23 Dec 2026): the open menu lies over the page, like MCRB. Before, it was part of the header and made it very tall:
+   it pushed the page down, and at the very bottom of a page the header moved up (logo and menu button cut off). */
+@media (max-width:1180px){
+  .header .nav.is-open{position:absolute;top:100%;left:0;right:0;width:auto;margin:0;padding:8px 24px 16px;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(20,30,40,.12);overscroll-behavior:contain}
+}
+@media (max-width:599px){.header .nav.is-open{padding:8px 16px 10px;border-bottom:0;box-shadow:none}}
+/* About page, round "Since 2013" badge (client, 24 Dec 2026): all the text fits inside the circle, on phone and desktop, in every language. The phone sizes are in the 899px block above. */
+@media (min-width:900px){.ab__stamp b{font-size:36px}.ab__stamp span{font-size:10.5px;letter-spacing:.04em}}
+.ab__stamp span{line-height:1.2;white-space:nowrap}
+[dir=rtl] .ab__stamp span{letter-spacing:0}

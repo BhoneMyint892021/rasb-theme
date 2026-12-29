@@ -1,0 +1,17 @@
+/*
+Theme Name:        RASB
+Theme URI:         https://rentascooterbangkok.com/
+Description:       Lightweight classic theme for Rent A Scooter Bangkok (RASB), built from the MCRB theme. No page builder. Works with Rank Math and TranslatePress (English + Thai).
+Version:           0.15.57
+Requires at least: 6.3
+Requires PHP:      7.4
+Author:            BKK French Touch
+Text Domain:       rasb
+License:           GPL-2.0-or-later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/*
+ * The real styles live in assets/css/main.css (as on MCRB). This file only
+ * holds the theme header that WordPress needs to recognise the theme.
+ */

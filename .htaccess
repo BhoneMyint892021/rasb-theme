@@ -1,0 +1,26 @@
+# RASB theme: block public access to internal repo files (0.15.51).
+# Internal files: *.md, *.py, *.txt, *.csv and the docs/ and tools/ folders.
+# style.css, assets/, inc/ and template-parts/ are not touched.
+
+# No folder listings.
+Options -Indexes
+
+# 1. Files by extension: 403 Forbidden.
+<FilesMatch "\.(md|py|txt|csv)$">
+	<IfModule mod_authz_core.c>
+		Require all denied
+	</IfModule>
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</FilesMatch>
+
+# 2. The docs/ and tools/ folders: 403 Forbidden for every file inside.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteRule ^(docs|tools)(/|$) - [F,L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+	RedirectMatch 403 /wp-content/themes/rasb/(docs|tools)(/|$)
+</IfModule>
